@@ -1,0 +1,25 @@
+version: "1.0"
+module:
+  id: "module.auth"
+  name: "Auth"
+  owners: ["team-platform"]
+  boundaries:
+    owned_paths: ["apps/web/src/auth/**", "services/auth/**"]
+  dependencies:
+    depends_on: []
+  intent:
+    goals:
+      - "User login and session bootstrap using Postgres-backed auth tables"
+    invariants:
+      - "Protected routes require a valid session"
+      - "Session tokens are validated server-side"
+    acceptance_defaults:
+      - "Auth integration tests pass"
+      - "Session create/invalidate flows are covered"
+  context:
+    include_globs: ["apps/web/src/auth/**", "services/auth/**", "db/migrations/**"]
+    exclude_globs: ["**/*.snap"]
+  rules:
+    applied_rule_ids:
+      - "scope.edits-within-task-context"
+      - "quality.tests-required-on-task"

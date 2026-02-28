@@ -1,0 +1,9 @@
+version: '1.0'
+project:
+  name: HarnessHub Project
+  runtime:
+    backend: python-fastapi
+    frontend: javascript-vite
+  package_managers:
+    backend: pip
+    frontend: npm

@@ -1,0 +1,29 @@
+version: "1.0"
+module:
+  id: "module.taskDag"
+  name: "Task DAG Engine"
+  owners: ["team-governance"]
+  boundaries:
+    owned_paths: ["services/task-dag/**", "packages/task-dag/**"]
+  dependencies:
+    depends_on: ["module.diffImpact", "module.intentContext"]
+  intent:
+    goals:
+      - "Generate feature-level deterministic task DAGs"
+      - "Enforce serialized execution on dependency conflicts"
+    invariants:
+      - "Only dependency-satisfied tasks become executable"
+      - "No parallel execution on the same architecture node"
+    acceptance_defaults:
+      - "DAG acyclic validation passes"
+      - "Dependency scheduler tests pass"
+  context:
+    include_globs:
+      - "services/task-dag/**"
+      - "packages/task-dag/**"
+      - "harness/generated/ImpactMap.json"
+      - "harness/modules/**/module.yaml"
+  rules:
+    applied_rule_ids:
+      - "state.block-downstream-on-violation"
+      - "quality.tests-required-on-task"

@@ -1,0 +1,29 @@
+version: "1.0"
+module:
+  id: "module.dashboardRead"
+  name: "Dashboard Read Model"
+  owners: ["team-product"]
+  boundaries:
+    owned_paths: ["services/dashboard-read/**", "apps/web/src/dashboard/**"]
+  dependencies:
+    depends_on: ["module.statePipeline", "module.specCompiler", "module.diffImpact"]
+  intent:
+    goals:
+      - "Provide module and node health with DAG progress views"
+      - "Expose violation timeline and dependency-aware status"
+    invariants:
+      - "Dashboard is read-only from governance state"
+      - "No direct writes to generated or state artifacts"
+    acceptance_defaults:
+      - "Read model tests pass"
+      - "Critical dashboard queries meet latency targets"
+  context:
+    include_globs:
+      - "services/dashboard-read/**"
+      - "apps/web/src/dashboard/**"
+      - "harness/generated/**"
+      - "harness/state/**"
+  rules:
+    applied_rule_ids:
+      - "quality.tests-required-on-task"
+      - "quality.lint-required-on-task"

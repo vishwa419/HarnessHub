@@ -1,0 +1,13 @@
+version: '1.0'
+project:
+  name: hdidhidh
+  runtime:
+    backend: python-fastapi
+    frontend: react
+  package_managers:
+    backend: pip
+    frontend: npm
+  repo:
+    key: hdidhidh
+    path: projects/hdidhidh
+    created_at: '2026-02-27T05:35:43.141171+00:00'

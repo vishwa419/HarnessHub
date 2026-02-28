@@ -1,0 +1,22 @@
+version: '1.0'
+module:
+  id: module.database
+  name: Database Layer
+  description: todo list in go and htmx with mysql and solid principles
+  project: HarnessHub Project
+  path_roots:
+    - db/**
+    - migrations/**
+  depends_on: []
+  goals:
+    - Provide stable and backward-compatible MySQL schema and data storage
+    - Ensure database migrations are safe and reversible
+    - Maintain database backup and security policies
+  invariants:
+    - Database schema changes must be backward compatible
+    - Migrations must not corrupt or lose existing data
+    - Backup and restore mechanisms are verified and secure
+  acceptance_defaults:
+    - db.migrations_verified
+    - db.backward_compatibility_check
+    - db.backup_and_security_verified

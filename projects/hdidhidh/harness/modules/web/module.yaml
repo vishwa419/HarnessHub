@@ -1,0 +1,35 @@
+version: '1.0'
+module:
+  id: module.web
+  name: Web Module
+  description: |
+    CRUD for todo with cat emojis
+
+    Tech stack: python-fastapi + react + postgresql
+    Project structure: modular-monorepo
+    Modules: api, web, data
+    Rules: Strict API schemas, isolate side effects, keep services composable.
+    Line limit: 500
+    Function length limit: 80
+    Lint rules: 
+    Module split rules: 3 modules, 9 files
+  path_roots:
+    - web/**
+    - frontend/**
+  depends_on:
+    - module.api
+  goals:
+    - Provide responsive, accessible React UI for todo management featuring cat emojis
+    - Consume API module endpoints with stable contract
+    - Implement UI with clean, maintainable code and performance best practices
+    - Follow htmx and React integration guidelines as applicable
+  invariants:
+    - UI remains accessible and responsive across devices
+    - No direct database or business logic access; only via API
+    - Code adheres to linting and styling rules
+    - Performance constraints for interactive elements are met
+  acceptance_defaults:
+    - UI responsiveness and accessibility tests pass
+    - Linting and code quality checks report no errors
+    - Automated UI tests validate main user flows
+    - Function length and file count limits are respected

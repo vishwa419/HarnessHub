@@ -1,0 +1,28 @@
+version: '1.0'
+module:
+  id: module.auth
+  name: Authentication & Authorization
+  description: >
+    CRUD for todo with a cute cat UI using python-fastapi, react, and postgresql.
+    This module handles secure user authentication and authorization workflows,
+    following strict API schemas and isolating security side effects for auditability.
+  path_roots:
+    - auth/**
+  depends_on:
+    - module.common
+    - module.data
+  goals:
+    - Provide secure authentication for users
+    - Authorize API requests based on user roles and permissions
+    - Integrate with API and data layers cleanly
+    - Keep security side effects isolated and auditable
+  invariants:
+    - Authentication tokens securely generated and validated
+    - Authorization enforced uniformly across API endpoints
+    - No business logic mixed with security logic
+    - Security side effects like token revocation isolated
+  acceptance_defaults:
+    - Authentication errors handled gracefully
+    - Authorization rules tested and enforced
+    - Security dependencies up to date and verified
+    - Authentication flows integrate seamlessly with API

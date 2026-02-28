@@ -1,0 +1,30 @@
+version: '1.0'
+module:
+  id: module.data
+  name: Data Layer
+  description: |
+    CRUD for todo, cute cat UI
+    
+    Tech stack: python-fastapi + react + postgresql
+    Project structure: modular-monorepo
+    Modules: api, web, data, auth, common
+    Rules: Strict API schemas, isolate side effects, keep services composable.
+  path_roots:
+    - data/**
+  depends_on:
+    - module.common
+  goals:
+    - Manage PostgreSQL database models and migrations
+    - Provide abstracted data access services for todo items
+    - Ensure backward compatible and safe database schema changes
+    - Backup and secure data according to policy
+  invariants:
+    - Database migrations are safe, reversible, and tested
+    - Schema changes maintain backward compatibility
+    - Backup procedures and security policies verified and enforced
+    - No direct SQL without data access abstractions
+  acceptance_defaults:
+    - Migration scripts validated and applied without errors
+    - Backward compatibility tests for schema changes pass
+    - Backups verified and security audits completed
+    - Database access layer is composable and isolated

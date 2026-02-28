@@ -1,0 +1,13 @@
+version: '1.0'
+project:
+  name: todolist
+  runtime:
+    backend: python-fastapi
+    frontend: react
+  package_managers:
+    backend: pip
+    frontend: npm
+  repo:
+    key: todolist
+    path: projects/todolist
+    created_at: '2026-02-27T05:09:40.077659+00:00'

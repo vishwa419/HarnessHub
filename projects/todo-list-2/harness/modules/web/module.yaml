@@ -1,0 +1,25 @@
+version: '1.0'
+module:
+  id: module.web
+  name: Web UI
+  path_roots:
+    - web/**
+    - frontend/**
+  depends_on:
+    - module.api
+    - module.common
+  goals:
+    - React frontend implementing cute cat UI for todo list
+    - Consume API module endpoints for CRUD operations
+    - Responsive and accessible UI design
+    - Maintain clean and maintainable frontend code
+  invariants:
+    - UI components are decoupled with clear props and state
+    - API communication follows defined contract with backend
+    - UI accessibility standards are met
+    - Side effects isolated within React hooks or state management
+  acceptance_defaults:
+    - UI passes responsive and accessibility tests
+    - Frontend code adheres to linting and clean code rules
+    - HTMX interactions (if any) are performant and robust
+    - Frontend builds without errors and deploys properly

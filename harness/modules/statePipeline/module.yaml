@@ -1,0 +1,26 @@
+version: "1.0"
+module:
+  id: "module.statePipeline"
+  name: "State Pipeline"
+  owners: ["team-governance"]
+  boundaries:
+    owned_paths: ["services/state-pipeline/**", "packages/state-pipeline/**"]
+  dependencies:
+    depends_on: ["module.taskDag", "module.rulesEngine"]
+  intent:
+    goals:
+      - "Project task and run events into system health state"
+    invariants:
+      - "State is event-derived and append-only auditable"
+      - "Node state transitions follow allowed lifecycle"
+    acceptance_defaults:
+      - "Projection tests pass"
+      - "State transition invariants are enforced"
+  context:
+    include_globs:
+      - "services/state-pipeline/**"
+      - "packages/state-pipeline/**"
+      - "harness/state/**"
+  rules:
+    applied_rule_ids:
+      - "quality.tests-required-on-task"

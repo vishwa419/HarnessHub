@@ -1,0 +1,28 @@
+version: "1.0"
+module:
+  id: "module.specCompiler"
+  name: "Spec Compiler"
+  owners: ["team-governance"]
+  boundaries:
+    owned_paths: ["services/spec-compiler/**", "packages/spec-compiler/**"]
+  dependencies:
+    depends_on: []
+  intent:
+    goals:
+      - "Compile README and harness configs into canonical SystemGraph"
+    invariants:
+      - "Compile output is deterministic by input hash"
+      - "Invalid config fails with explainable diagnostics"
+    acceptance_defaults:
+      - "Compiler unit tests pass"
+      - "SystemGraph schema contract passes"
+  context:
+    include_globs:
+      - "services/spec-compiler/**"
+      - "packages/spec-compiler/**"
+      - "README.md"
+      - "harness/**/*.yaml"
+  rules:
+    applied_rule_ids:
+      - "spec.deterministic-compile-inputs"
+      - "quality.tests-required-on-task"

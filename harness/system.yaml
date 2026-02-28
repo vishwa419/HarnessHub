@@ -1,0 +1,103 @@
+version: '1.0'
+system:
+  id: system.harnesshub
+  name: HarnessHub
+  description: Agent-native architecture governance layer
+  repo_topology:
+    supported:
+    - monorepo
+    - polyrepo
+    optimized_for: monorepo
+policy:
+  default_validation_mode: severity-based
+  block_on_severities:
+  - error
+  disallowed_edges_default: true
+projectProfile:
+  runtime:
+    backend: go
+    frontend: htmx
+  package_managers:
+    backend: go-mod
+    frontend: npm
+  stack:
+    languages:
+    - go
+    - htmx
+    datastore: mysql
+    vcs: git-github
+  hygiene_commands:
+    lint:
+    - command: golangci-lint run ./backend/...
+      severity: error
+    tests:
+    - command: go test ./backend/...
+      severity: error
+    typecheck:
+    - command: go vet ./backend/...
+      severity: warning
+    security:
+    - command: gosec ./backend/...
+      severity: warning
+hygienePolicy:
+  enabled: true
+  block_on:
+  - error
+  rules:
+  - quality.lint-required-on-task
+  - quality.tests-required-on-task
+  - quality.typecheck-required-on-task
+  - quality.security-required-on-task
+module_registry:
+- module_id: module.database
+  path_roots:
+  - db/**
+  - migrations/**
+- module_id: module.backend
+  path_roots:
+  - backend/**
+- module_id: module.frontend
+  path_roots:
+  - frontend/**
+  - web/**
+- module_id: module.solid_principles
+  path_roots:
+  - backend/**
+  - frontend/**
+allowed_dependency_edges:
+- from: module.backend
+  to: module.database
+  kind: runtime
+- from: module.frontend
+  to: module.backend
+  kind: runtime
+- from: module.solid_principles
+  to: module.backend
+  kind: runtime
+- from: module.solid_principles
+  to: module.frontend
+  kind: runtime
+workflow_order:
+- module.database
+- module.backend
+- module.solid_principles
+- module.frontend
+artifacts:
+  generated:
+    system_graph: harness/generated/SystemGraph.json
+    impact_map: harness/generated/ImpactMap.json
+    task_dag: harness/generated/TaskDAG.json
+  state:
+    system_state: harness/state/SystemState.json
+    task_runs: harness/state/TaskRuns.jsonl
+    flow_telemetry: harness/state/FlowTelemetry.jsonl
+    validation_report: harness/state/ValidationReport.json
+    autonomy_report: harness/state/AutonomyReport.json
+    build_activity_report: harness/state/BuildActivityReport.json
+    intent_drafts: harness/state/IntentDrafts.json
+    commit_gate_report: harness/state/CommitGateReport.json
+    commit_errors_log: harness/state/commit-errors.log
+    executor_report: harness/state/ExecutorReport.json
+    executor_loop_report: harness/state/ExecutorLoopReport.json
+    task_queue: harness/state/TaskQueue.json
+    execution_manifest: harness/state/ExecutionManifest.json

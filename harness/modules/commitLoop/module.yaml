@@ -1,0 +1,33 @@
+version: "1.0"
+module:
+  id: "module.commitLoop"
+  name: "Commit Loop Gate"
+  owners: ["team-governance"]
+  boundaries:
+    owned_paths: ["harness/**", "README.md", "services/commit-loop/**"]
+  dependencies:
+    depends_on: ["module.specCompiler", "module.rulesEngine", "module.taskDag", "module.statePipeline"]
+  intent:
+    goals:
+      - "Evaluate harness draft changes and gate apply using intent verification"
+      - "When gate passes, trigger deterministic task DAG generation for impacted modules"
+    invariants:
+      - "Review scope restricted to harness YAML and README"
+      - "False gate verdict blocks apply unless explicit override"
+      - "Each passed gate event emits change-scoped task IDs"
+    acceptance_defaults:
+      - "Commit gate review contract tests pass"
+      - "Per-change task generation tests pass"
+  context:
+    include_globs:
+      - "harness/**"
+      - "README.md"
+      - "services/commit-loop/**"
+      - "scripts/generate_harness_artifacts.py"
+      - "backend/app/**"
+  rules:
+    applied_rule_ids:
+      - "governance.commit-gate-required"
+      - "governance.commit-gate-fail-closed"
+      - "automation.generate-on-harness-change"
+      - "automation.auto-execute-next-ready-task"

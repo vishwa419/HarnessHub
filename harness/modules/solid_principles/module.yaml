@@ -1,0 +1,24 @@
+version: '1.0'
+module:
+  id: module.solid_principles
+  name: SOLID Principles Compliance
+  project: HarnessHub Project
+  description: todo list in go and htmx with mysql and solid principles
+  path_roots:
+    - backend/**
+    - frontend/**
+  depends_on:
+    - module.backend
+    - module.frontend
+  goals:
+    - Enforce SOLID principles across backend and frontend codebases
+    - Perform static analysis to detect SOLID violations
+    - Ensure code reviews check adherence to SOLID principles
+  invariants:
+    - No violations of SOLID principles exist in code
+    - Code reviews include SOLID compliance checklist
+  acceptance_defaults:
+    - review.solid_compliance_check
+    - static_analysis.solid_violations
+    - quality.tests-required-on-task
+    - quality.lint-required-on-task

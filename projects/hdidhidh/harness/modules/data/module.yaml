@@ -1,0 +1,22 @@
+version: '1.0'
+module:
+  id: module.data
+  name: Data Module
+  path_roots:
+    - data/**
+  depends_on: []
+  goals:
+    - Manage PostgreSQL schema migrations with safety and reversibility
+    - Provide data access layer and abstractions for todo CRUD
+    - Ensure backward compatibility of schema changes
+    - Isolate all direct data side effects here
+  invariants:
+    - Database migrations are safe, reversible, and verified
+    - No direct API or UI code accesses the database
+    - Data migration and schema changes preserve backward compatibility
+    - Security and backup policies for the data layer are enforced
+  acceptance_defaults:
+    - Migration safety and backward compatibility checks pass
+    - Database backup and security verification succeed
+    - Automated tests for data layer CRUD operations pass
+    - Linting and migration best practices are acknowledged

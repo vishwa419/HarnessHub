@@ -1,0 +1,16 @@
+---
+description: Enforce harness-only execution with no scope drift
+alwaysApply: true
+---
+
+# Harness-Only Execution
+
+- Treat `harness/system.yaml`, `harness/rules.global.yaml`, `harness/workflows/*.yaml`, and `harness/modules/*/module.yaml` as the only planning source of truth.
+- If any Cursor rule conflicts with harness policy, harness policy wins.
+- Do not create or run tasks that are not represented in harness artifacts or harness task definitions.
+- Before editing implementation files, verify the task/module exists in harness and the file is in that module's owned scope.
+- If requested work is not in harness, stop and update harness first; do not implement runtime-only shortcuts.
+- Do not add dashboard controls, endpoints, or runtime features unless they are explicitly required by a harness rule/workflow step.
+- Report blocked state immediately when no harness-defined executable task exists.
+- When blocked with no harness-defined task, ask the user to add task intent in harness before proceeding.
+- Always report current build scope to the user (task ID, module, and status) in progress updates.

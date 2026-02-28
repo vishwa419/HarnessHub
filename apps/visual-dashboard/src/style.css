@@ -1,0 +1,583 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --gh-bg: #0d1117;
+  --gh-canvas: #161b22;
+  --gh-canvas-inset: #0d1117;
+  --gh-border: #30363d;
+  --gh-fg: #c9d1d9;
+  --gh-muted: #8b949e;
+  --gh-accent: #2f81f7;
+  --gh-accent-emphasis: #1f6feb;
+  --gh-success: #238636;
+  --gh-success-hover: #2ea043;
+  --gh-danger: #f85149;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 1rem 1.5rem 2rem;
+  overflow-x: hidden;
+  line-height: 1.45;
+  background: var(--gh-bg);
+  color: var(--gh-fg);
+}
+
+#app {
+  max-width: 1580px;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #21262d;
+}
+
+.header-controls,
+.control-row {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.muted-note {
+  color: var(--gh-muted);
+  font-size: 0.86rem;
+  margin: 0.55rem 0 0.35rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin: 1rem 0 0.8rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.2rem;
+}
+
+.tab-btn {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gh-border);
+  padding: 0.48rem 0.9rem;
+  background: var(--gh-canvas);
+  color: var(--gh-muted);
+}
+
+.tab-btn.active {
+  color: var(--gh-fg);
+  border-color: var(--gh-accent);
+  box-shadow: 0 0 0 1px #2f81f733 inset;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+}
+
+section {
+  margin-top: 1rem;
+  padding: 1rem 1rem 0.95rem;
+  border: 1px solid var(--gh-border);
+  border-radius: var(--radius-lg);
+  overflow-x: auto;
+  background: var(--gh-canvas);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+}
+
+details {
+  margin-top: 1rem;
+}
+
+button {
+  padding: 0.5rem 0.76rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gh-border);
+  color: var(--gh-fg);
+  background: #21262d;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+button:hover {
+  background: #30363d;
+  border-color: #6e7681;
+}
+
+.btn-primary {
+  background: var(--gh-success);
+  border-color: #3fb95066;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--gh-success-hover);
+  border-color: #3fb950aa;
+}
+
+input,
+select,
+textarea {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gh-border);
+  background: var(--gh-canvas-inset);
+  color: var(--gh-fg);
+}
+
+input,
+select {
+  padding: 0.45rem 0.6rem;
+  min-width: 140px;
+  max-width: 100%;
+  margin-right: 0.35rem;
+}
+
+textarea {
+  width: 100%;
+  padding: 0.5rem;
+  font-family: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gh-accent);
+  outline-offset: 2px;
+}
+
+.workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+}
+
+.workspace-pane {
+  border: 1px solid var(--gh-border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem;
+  min-width: 0;
+  background: #10151d;
+}
+
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--gh-border);
+  border-radius: var(--radius-md);
+  padding: 0.42rem 0.6rem;
+  margin-bottom: 0.5rem;
+  background: #0f141b;
+}
+
+.editor-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.82rem;
+  color: var(--gh-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#intent-file-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0 0;
+  max-height: 520px;
+  overflow: auto;
+}
+
+#project-repo-results,
+#coverage-table,
+#task-runs,
+#activity-feed,
+#telemetry,
+#validation-components,
+#executor-report,
+#executor-loop-report,
+#commit-errors-log {
+  max-height: 340px;
+  overflow: auto;
+}
+
+#project-repo-results ul {
+  list-style: none;
+  margin: 0.55rem 0 0;
+  padding: 0;
+}
+
+#project-repo-results li {
+  padding: 0.42rem 0.5rem;
+  border-bottom: 1px solid #253041;
+}
+
+#intent-file-list li {
+  padding: 0.5rem 0.55rem;
+  border-bottom: 1px solid var(--gh-border);
+  cursor: pointer;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+#intent-file-list li:hover {
+  background: #1c2430;
+}
+
+#intent-file-list li.active {
+  border-left: 3px solid var(--gh-accent);
+  padding-left: 0.4rem;
+  background: #162238;
+}
+
+.editor-shell {
+  display: grid;
+  grid-template-columns: 3.2rem 1fr;
+  border: 1px solid var(--gh-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-top: 0.75rem;
+  min-width: 0;
+  background: #0d1117;
+}
+
+#intent-editor-gutter {
+  margin: 0;
+  padding: 0.75rem 0.4rem;
+  text-align: right;
+  border-right: 1px solid var(--gh-border);
+  user-select: none;
+  overflow: hidden;
+  max-height: 640px;
+  line-height: 1.5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--gh-muted);
+  background: #0d1117;
+}
+
+#intent-editor {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0.75rem;
+  resize: vertical;
+  min-height: 400px;
+  max-height: 640px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  tab-size: 2;
+  white-space: pre;
+  color: var(--gh-fg);
+  background: #0d1117;
+}
+
+.kpis {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.kpi {
+  border: 1px solid var(--gh-border);
+  border-radius: var(--radius-md);
+  padding: 0.52rem 0.75rem;
+  min-width: 170px;
+  background: #10151d;
+}
+
+#last-updated {
+  color: var(--gh-muted);
+  font-size: 0.9rem;
+}
+
+.ok {
+  color: #3fb950;
+}
+
+.bad,
+.error {
+  color: var(--gh-danger);
+}
+
+pre.error,
+#intent-workspace-error {
+  max-width: 100%;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-height: 220px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid var(--gh-border);
+  padding: 0.45rem;
+  font-size: 0.92rem;
+}
+
+th {
+  color: var(--gh-muted);
+  font-weight: 600;
+}
+
+.hidden {
+  display: none;
+}
+
+pre {
+  background: #0d1117;
+  border: 1px solid var(--gh-border);
+  border-radius: var(--radius-sm);
+  padding: 0.62rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  max-width: 100%;
+  overflow: auto;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  background: rgba(1, 4, 9, 0.7);
+}
+
+.modal.hidden {
+  display: none;
+}
+
+.modal-card {
+  width: min(920px, 96vw);
+  max-height: 90vh;
+  overflow: auto;
+  border: 1px solid var(--gh-border);
+  border-radius: var(--radius-lg);
+  background: var(--gh-canvas);
+  padding: 1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  margin: 0;
+}
+
+#project-wizard-step-1,
+#project-wizard-step-2,
+#project-wizard-step-3 {
+  display: grid;
+  gap: 0.75rem;
+}
+
+#project-wizard-step-1.hidden,
+#project-wizard-step-2.hidden,
+#project-wizard-step-3.hidden {
+  display: none;
+}
+
+#project-wizard-step-1 p,
+#project-wizard-step-2 p,
+#project-wizard-step-3 p {
+  margin: 0;
+}
+
+#project-wizard-step-1 .control-row,
+#project-wizard-step-2 .control-row,
+#project-wizard-step-3 .control-row {
+  gap: 0.75rem;
+}
+
+.wizard-tabs {
+  margin: 0;
+  border-bottom: 1px solid var(--gh-border);
+  padding-bottom: 0.55rem;
+}
+
+.modal-card input,
+.modal-card select,
+.modal-card textarea {
+  width: 100%;
+  margin-right: 0;
+  min-width: 0;
+}
+
+.wizard-presets {
+  align-items: stretch;
+}
+
+.wizard-presets .preset-btn {
+  flex: 1 1 220px;
+}
+
+.preset-btn {
+  background: #1b2533;
+  border-color: #334155;
+}
+
+.preset-btn:hover {
+  background: #233146;
+  border-color: #4b6a94;
+}
+
+.preset-btn.active {
+  background: #1f6feb;
+  border-color: #58a6ff;
+  color: #ffffff;
+}
+
+.wizard-limits-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.wizard-limit-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.wizard-status {
+  margin: 0;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #2d3b52;
+  border-radius: var(--radius-sm);
+  background: #0f1723;
+}
+
+.wizard-file-progress {
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(99, 110, 123, 0.06);
+}
+
+.wizard-file-progress p {
+  margin: 0 0 8px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.wizard-file-progress ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 190px;
+  overflow: auto;
+}
+
+.wizard-file-progress li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 2px;
+  border-bottom: 1px dashed var(--border);
+  font-size: 12px;
+}
+
+.wizard-file-progress li:last-child {
+  border-bottom: none;
+}
+
+.wizard-file-progress li > span {
+  color: var(--text);
+  word-break: break-word;
+}
+
+.wizard-file-progress li > strong {
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+.wizard-file-progress .file-state-pending > strong {
+  color: var(--text-muted);
+}
+
+.wizard-file-progress .file-state-filling > strong {
+  color: var(--accent);
+}
+
+.wizard-file-progress .file-state-done > strong {
+  color: var(--success);
+}
+
+.wizard-file-progress .file-state-error > strong {
+  color: var(--danger);
+}
+
+#project-db-status {
+  margin-top: 0.5rem;
+  background: #0f141b;
+}
+
+@media (max-width: 760px) {
+  .wizard-limits-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+header h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+@media (max-width: 980px) {
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  #app {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 1200px) {
+  body {
+    padding: 1rem 2rem 2.4rem;
+  }
+
+  #project-repo-results {
+    min-height: 300px;
+  }
+}

@@ -1,0 +1,22 @@
+version: '1.0'
+module:
+  id: module.common
+  name: Common Utilities
+  path_roots:
+    - common/**
+  depends_on: []
+  goals:
+    - Provide shared utilities and types to other modules
+    - Implement common validation rules and error handling
+    - Centralize configuration and logging mechanisms
+    - Support modularity and composability across the project
+  invariants:
+    - No direct dependencies on other feature modules
+    - Utilities are generic, reusable, and well documented
+    - Configuration consistent with project-wide settings
+    - Logging is uniform and configurable
+  acceptance_defaults:
+    - Common utilities tested with high coverage
+    - No side effects in utility functions
+    - Configuration loads correctly in all environments
+    - Logging output adheres to specified formats

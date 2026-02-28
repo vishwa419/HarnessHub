@@ -1,0 +1,32 @@
+version: "1.0"
+module:
+  id: "module.intentStudio"
+  name: "Intent Studio Workspace"
+  owners: ["team-product", "team-governance"]
+  boundaries:
+    owned_paths: ["apps/visual-dashboard/**", "backend/app/**"]
+  dependencies:
+    depends_on: ["module.commitLoop", "module.specCompiler", "module.rulesEngine", "module.statePipeline"]
+  intent:
+    goals:
+      - "Provide GitHub-like workspace to browse/edit harness and README drafts"
+      - "Review and apply drafts through commit-loop verification"
+    invariants:
+      - "Workspace may edit only README and harness YAML source-of-truth files"
+      - "Apply is blocked by default on failed commit-gate verdict"
+      - "Successful apply triggers deterministic pipelines and next task execution"
+    acceptance_defaults:
+      - "Workspace API integration tests pass"
+      - "Draft review/apply UX reflects gate verdict and errors log"
+  context:
+    include_globs:
+      - "apps/visual-dashboard/**"
+      - "backend/app/**"
+      - "harness/**"
+      - "README.md"
+  rules:
+    applied_rule_ids:
+      - "governance.commit-gate-required"
+      - "governance.commit-gate-scope-restricted"
+      - "governance.commit-gate-fail-closed"
+      - "automation.generate-on-harness-change"

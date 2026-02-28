@@ -1,0 +1,30 @@
+version: "1.0"
+module:
+  id: "module.intentContext"
+  name: "Intent Context Loader"
+  owners: ["team-governance"]
+  boundaries:
+    owned_paths: ["services/intent-context/**", "packages/context-loader/**"]
+  dependencies:
+    depends_on: []
+  intent:
+    goals:
+      - "Merge system/module/task intent deterministically"
+      - "Produce scoped task context packages"
+    invariants:
+      - "Merge precedence is system -> module -> task"
+      - "Task context cannot relax global error constraints"
+    acceptance_defaults:
+      - "Context resolver tests pass"
+      - "Scope expansion is deterministic"
+  context:
+    include_globs:
+      - "services/intent-context/**"
+      - "packages/context-loader/**"
+      - "harness/system.yaml"
+      - "harness/modules/**/module.yaml"
+      - "harness/rules.global.yaml"
+  rules:
+    applied_rule_ids:
+      - "scope.edits-within-task-context"
+      - "quality.tests-required-on-task"

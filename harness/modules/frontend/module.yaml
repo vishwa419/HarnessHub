@@ -1,0 +1,26 @@
+version: '1.0'
+module:
+  id: module.frontend
+  name: Frontend UI
+  description: todo list in go and htmx with mysql and solid principles
+  path_roots:
+    - frontend/**
+    - web/**
+  depends_on:
+    - module.backend
+  goals:
+    - Implement todo list user interface using HTMX and HTML
+    - Ensure UI is responsive and accessible
+    - Write clean, maintainable front-end code
+  invariants:
+    - Frontend UI is responsive and accessible
+    - Frontend code follows best practices for maintainability
+    - HTMX interactions are performant and robust
+  acceptance_defaults:
+    - ui_test.responsive_accessible
+    - lint.html_htmx_clean
+    - performance.htmx_interactions
+    - quality.tests-required-on-task
+    - quality.lint-required-on-task
+    - quality.typecheck-required-on-task
+    - quality.security-required-on-task

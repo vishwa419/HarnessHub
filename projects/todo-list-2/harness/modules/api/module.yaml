@@ -1,0 +1,32 @@
+version: '1.0'
+module:
+  id: module.api
+  name: API
+  description: |-
+    CRUD for todo, cute cat UI
+
+    Tech stack: python-fastapi + react + postgresql
+    Project structure: modular-monorepo
+    Modules: api, web, data, auth, common
+    Rules: Strict API schemas, isolate side effects, keep services composable.
+  path_roots:
+    - api/**
+  depends_on:
+    - module.auth
+    - module.data
+    - module.common
+  goals:
+    - Provide RESTful CRUD endpoints for todo items
+    - Strict API schemas with FastAPI data validation
+    - Isolate side effects from web and data modules
+    - Expose composable service interfaces for business logic
+  invariants:
+    - All API requests and responses validate against strict Pydantic models
+    - Service layer separation from routing and request parsing
+    - No direct database calls without abstraction through data module
+    - Side effects like emailing or logging isolated and injectable
+  acceptance_defaults:
+    - All CRUD endpoints return appropriate HTTP status codes
+    - API schema remains backward compatible and versioned
+    - Input validation errors return clear messages
+    - API services are composable and independently testable

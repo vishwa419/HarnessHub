@@ -1,0 +1,410 @@
+version: "1.0"
+policy:
+  mode: "severity-based"
+  block_on: ["error"]
+  allow_module_override:
+    enabled: true
+    can_reduce_global_error: false
+    can_disable_global_rule: false
+
+rules:
+  - rule_id: "arch.allowed-module-edges"
+    title: "Only declared module dependency edges are allowed"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "dependency-edge"
+      expression: "edge in system.allowed_dependency_edges"
+
+  - rule_id: "scope.edits-within-task-context"
+    title: "Task edits must stay within deterministic context scope"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files subset_of task.scope_files"
+
+  - rule_id: "quality.tests-required-on-task"
+    title: "Task acceptance checks must run and pass"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "task.acceptance_commands_all_pass"
+
+  - rule_id: "quality.lint-required-on-task"
+    title: "Lint must pass for changed scope"
+    scope: "task"
+    severity: "warning"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "lint:scope"
+
+  - rule_id: "quality.typecheck-required-on-task"
+    title: "Type checks must pass for changed scope"
+    scope: "task"
+    severity: "warning"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "typecheck:scope"
+
+  - rule_id: "quality.security-required-on-task"
+    title: "Security checks must pass for changed scope"
+    scope: "task"
+    severity: "warning"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "security:scope"
+
+  # Python backend (fastapi, pydantic) quality rules
+  - rule_id: "quality.backend-python-strict-schemas"
+    title: "Backend Python code must enforce strict Pydantic schema validation"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.api.path_roots)"
+    command: "lint.python_pydantic_strict"
+
+  - rule_id: "quality.backend-python-service-separation"
+    title: "Backend services must separate API routing from business logic"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.api.path_roots)"
+    command: "static_analysis.python_service_layer"
+
+  - rule_id: "quality.backend-python-isolate-side-effects"
+    title: "Backend must isolate side effects such as emailing or logging"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.api.path_roots + module.auth.path_roots)"
+    command: "static_analysis.python_side_effect_isolation"
+
+  - rule_id: "quality.frontend-react-clean-code"
+    title: "Frontend React code must be clean and maintainable with proper linting"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.web.path_roots)"
+    command: "lint.react_clean"
+
+  - rule_id: "quality.frontend-react-accessibility"
+    title: "Frontend UI must meet accessibility standards"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.web.path_roots)"
+    command: "ui_test.accessibility_standards"
+
+  - rule_id: "quality.frontend-react-responsive-ui"
+    title: "Frontend UI must be responsive across devices"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.web.path_roots)"
+    command: "ui_test.responsive_design"
+
+  - rule_id: "quality.data-migrations-safety"
+    title: "Database migrations must be safe, reversible, and tested"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.data.path_roots)"
+    command: "db.migrations_verified"
+
+  - rule_id: "quality.data-backward-compatibility"
+    title: "Database schema changes must maintain backward compatibility"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.data.path_roots)"
+    command: "db.backward_compatibility_check"
+
+  - rule_id: "quality.data-backup-security"
+    title: "Database backup and security policies must be enforced and verified"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.data.path_roots)"
+    command: "db.backup_and_security_verified"
+
+  - rule_id: "quality.auth-tokens-security"
+    title: "Authentication tokens must be securely generated and validated"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.auth.path_roots)"
+    command: "security.auth_tokens_secure"
+
+  - rule_id: "quality.authz-enforcement"
+    title: "Authorization must be uniformly enforced across API endpoints"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.auth.path_roots + module.api.path_roots)"
+    command: "security.authorization_enforced"
+
+  - rule_id: "quality.auth-isolate-security-side-effects"
+    title: "Security side effects like token revocation must be isolated and auditable"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.auth.path_roots)"
+    command: "security.side_effects_isolated"
+
+  - rule_id: "quality.common-utilities-pure"
+    title: "Common utilities must be generic, reusable, documented, and side effect free"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "file-path"
+      expression: "changed_files overlaps_any_of(module.common.path_roots)"
+    command: "lint.common_utilities_pure"
+
+  - rule_id: "state.block-downstream-on-violation"
+    title: "Downstream tasks blocked if upstream has blocking violations"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "dag.no_executable_dependents_when_blocked"
+
+  - rule_id: "spec.deterministic-compile-inputs"
+    title: "System graph compile must be deterministic by input hash"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "specCompiler.input_hash_stable"
+
+  - rule_id: "repro.execution-manifest-required"
+    title: "Each execution must write an execution manifest"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "runtime.execution_manifest_written"
+
+  - rule_id: "repro.state-snapshot-per-run"
+    title: "Each execution must archive state snapshot by run id"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "runtime.state_snapshot_archived"
+
+  - rule_id: "repro.flow-telemetry-append-only"
+    title: "Flow telemetry must be append-only for reproducibility"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "runtime.flow_telemetry_append_only"
+
+  - rule_id: "governance.harness-first-change-control"
+    title: "Policy and workflow changes must be encoded in harness files"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "governance.require_harness_level_change_control"
+
+  - rule_id: "governance.no-feature-outside-harness"
+    title: "Feature implementation must map to harness-defined intent"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "governance.feature_must_map_to_harness_intent"
+
+  - rule_id: "governance.block-when-no-harness-task"
+    title: "Execution must block when no harness-defined executable task exists"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "governance.blocked_no_harness_task"
+
+  - rule_id: "governance.harness-rules-precedence"
+    title: "Harness policy has precedence over tool-level assistant rules"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "governance.harness_rules_precede_cursor_rules"
+
+  - rule_id: "repro.execution-harness-id-required"
+    title: "Every execution artifact must include harnessId"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "runtime.execution_tagged_with_harness_id"
+
+  - rule_id: "governance.bootstrap-files-required-on-clone"
+    title: "Cloned HarnessHub must include governance bootstrap files before execution"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "governance.bootstrap_files_verified"
+
+  - rule_id: "execution.auto-claim-dag-order"
+    title: "Auto-claim must select next ready task in deterministic DAG order"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "execution.auto_claim_next_ready_by_dag_order"
+
+  - rule_id: "execution.build-activity-report-required"
+    title: "Each execution must write current build activity report"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "execution.build_activity_report_written"
+
+  - rule_id: "governance.commit-gate-required"
+    title: "Harness source changes must pass commit intent gate before apply"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "governance.commit_gate_verdict_required"
+
+  - rule_id: "governance.commit-gate-scope-restricted"
+    title: "Commit gate scope must be restricted to harness YAML and README"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "governance.commit_gate_scope_harness_and_readme_only"
+
+  - rule_id: "governance.commit-gate-fail-closed"
+    title: "Commit gate false verdict must block apply and log commit errors"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "governance.commit_gate_fail_closed_with_error_log"
+
+  - rule_id: "governance.commit-gate-override-explicit"
+    title: "Commit override must be explicit and auditable"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "governance.commit_gate_override_requires_explicit_flag"
+
+  - rule_id: "automation.generate-on-harness-change"
+    title: "Harness source change must auto-trigger generate_harness_artifacts"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "automation.generate_harness_artifacts_on_harness_source_change"
+
+  - rule_id: "automation.task-dag-required-before-execution"
+    title: "Task DAG must be generated before any task execution"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "automation.task_dag_generated_before_execution"
+
+  - rule_id: "automation.auto-execute-next-ready-task"
+    title: "Next ready DAG task must be auto-executed without manual execution path"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "automation.auto_execute_next_ready_task"
+
+  - rule_id: "execution.executor-report-required"
+    title: "Each executor run must write a deterministic executor report"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "execution.executor_report_written"
+
+  - rule_id: "execution.executor-loop-report-required"
+    title: "Each executor loop must write a deterministic loop report"
+    scope: "system"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "execution.executor_loop_report_written"
+
+  - rule_id: "execution.task-change-evidence-required"
+    title: "Task change evidence is required for audit telemetry, not pass/fail blocking"
+    scope: "task"
+    severity: "warning"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "execution.task_scope_change_evidence_audit_only"
+
+  - rule_id: "execution.ai-intent-verdict-authoritative"
+    title: "Task pass/fail is determined by AI intent-alignment verdict"
+    scope: "task"
+    severity: "error"
+    enabled: true
+    matcher:
+      type: "command"
+      command: "execution.ai_intent_verdict_authoritative"

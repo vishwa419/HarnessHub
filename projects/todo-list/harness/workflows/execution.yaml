@@ -1,0 +1,51 @@
+version: "1.0"
+workflow:
+  id: "workflow.reproducible_execution"
+  description: "Deterministic run contract for every HarnessHub execution cycle."
+  steps:
+    - id: "verify_governance_bootstrap"
+      required: true
+    - id: "prepare_commit_draft"
+      required: true
+      output: "harness/state/IntentDrafts.json"
+    - id: "review_commit_intent"
+      required: true
+      output: "harness/state/CommitGateReport.json"
+    - id: "gate_commit"
+      required: true
+    - id: "write_commit_gate_report"
+      required: true
+      output: "harness/state/CommitGateReport.json"
+    - id: "create_manifest"
+      required: true
+      output: "harness/state/ExecutionManifest.json"
+    - id: "detect_harness_source_changes"
+      required: true
+    - id: "generate_artifacts"
+      required: true
+      output: "harness/generated/TaskDAG.json"
+    - id: "validate"
+      required: true
+    - id: "build_task_queue"
+      required: true
+    - id: "auto_claim_next_dag_task"
+      required: true
+    - id: "auto_execute_ready_dag_task"
+      required: true
+    - id: "report_build_activity"
+      required: true
+      output: "harness/state/BuildActivityReport.json"
+    - id: "project_state"
+      required: true
+      output: "harness/state/SystemState.json"
+    - id: "execute_ready_task"
+      required: true
+      output: "harness/state/ExecutorReport.json"
+    - id: "execute_loop"
+      required: true
+      output: "harness/state/ExecutorLoopReport.json"
+    - id: "plan_actions"
+      required: true
+    - id: "archive_state_snapshot"
+      required: true
+      output: "harness/state/runs/<run_id>/"

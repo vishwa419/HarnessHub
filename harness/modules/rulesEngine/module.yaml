@@ -1,0 +1,28 @@
+version: "1.0"
+module:
+  id: "module.rulesEngine"
+  name: "Rules Engine"
+  owners: ["team-governance"]
+  boundaries:
+    owned_paths: ["services/rules-engine/**", "packages/rules-engine/**"]
+  dependencies:
+    depends_on: ["module.intentContext", "module.taskDag"]
+  intent:
+    goals:
+      - "Evaluate task output against global and module rules"
+    invariants:
+      - "Any error violation blocks task completion"
+      - "Violation reports include actionable remediation"
+    acceptance_defaults:
+      - "Rule matcher contract tests pass"
+      - "Blocking and non-blocking behavior tests pass"
+  context:
+    include_globs:
+      - "services/rules-engine/**"
+      - "packages/rules-engine/**"
+      - "harness/rules.global.yaml"
+      - "harness/modules/**/module.yaml"
+  rules:
+    applied_rule_ids:
+      - "scope.edits-within-task-context"
+      - "quality.tests-required-on-task"

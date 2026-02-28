@@ -1,0 +1,149 @@
+version: '1.0'
+system:
+  id: system.harnesshub
+  name: HarnessHub
+  description: Agent-native architecture governance layer
+  repo_topology:
+    supported:
+    - monorepo
+    - polyrepo
+    optimized_for: monorepo
+policy:
+  default_validation_mode: severity-based
+  block_on_severities:
+  - error
+  disallowed_edges_default: true
+projectProfile:
+  runtime:
+    backend: python-fastapi
+    frontend: react
+  package_managers:
+    backend: pip
+    frontend: npm
+  stack:
+    languages:
+    - python
+    - javascript
+    datastore: postgresql
+    vcs: git-github
+  hygiene_commands:
+    lint:
+    - command: pylint $(find . -path "*/api/*" -o -path "*/auth/*" -o -path "*/cart/*" -o -path "*/orders/*" -o -path "*/notifications/*" -o -path "*/data/*" -o -path "*/web/*")
+      severity: error
+    tests:
+    - command: pytest
+      severity: error
+    typecheck:
+    - command: mypy
+      severity: warning
+    security:
+    - command: bandit -r .
+      severity: warning
+hygienePolicy:
+  enabled: true
+  block_on:
+  - error
+  rules:
+  - quality.lint-required-on-task
+  - quality.tests-required-on-task
+  - quality.typecheck-required-on-task
+  - quality.security-required-on-task
+module_registry:
+- module_id: module.api
+  path_roots:
+  - api/**
+  - backend/api/**
+- module_id: module.web
+  path_roots:
+  - web/**
+  - frontend/**
+  - frontend/web/**
+- module_id: module.data
+  path_roots:
+  - data/**
+  - backend/data/**
+- module_id: module.auth
+  path_roots:
+  - auth/**
+  - backend/auth/**
+- module_id: module.cart
+  path_roots:
+  - cart/**
+  - backend/cart/**
+- module_id: module.orders
+  path_roots:
+  - orders/**
+  - backend/orders/**
+- module_id: module.notifications
+  path_roots:
+  - notifications/**
+  - backend/notifications/**
+allowed_dependency_edges:
+- from: module.api
+  to:
+  - module.auth
+  - module.cart
+  - module.orders
+  - module.notifications
+  - module.data
+  kind: runtime
+- from: module.web
+  to:
+  - module.api
+  - module.auth
+  - module.cart
+  - module.orders
+  - module.notifications
+  kind: runtime
+- from: module.data
+  to:
+  - module.database
+  kind: runtime
+- from: module.auth
+  to:
+  - module.data
+  kind: runtime
+- from: module.cart
+  to:
+  - module.data
+  - module.auth
+  kind: runtime
+- from: module.orders
+  to:
+  - module.data
+  - module.auth
+  - module.cart
+  kind: runtime
+- from: module.notifications
+  to:
+  - module.auth
+  - module.orders
+  kind: runtime
+workflow_order:
+- module.database
+- module.data
+- module.auth
+- module.cart
+- module.orders
+- module.notifications
+- module.api
+- module.web
+artifacts:
+  generated:
+    system_graph: harness/generated/SystemGraph.json
+    impact_map: harness/generated/ImpactMap.json
+    task_dag: harness/generated/TaskDAG.json
+  state:
+    system_state: harness/state/SystemState.json
+    task_runs: harness/state/TaskRuns.jsonl
+    flow_telemetry: harness/state/FlowTelemetry.jsonl
+    validation_report: harness/state/ValidationReport.json
+    autonomy_report: harness/state/AutonomyReport.json
+    build_activity_report: harness/state/BuildActivityReport.json
+    intent_drafts: harness/state/IntentDrafts.json
+    commit_gate_report: harness/state/CommitGateReport.json
+    commit_errors_log: harness/state/commit-errors.log
+    executor_report: harness/state/ExecutorReport.json
+    executor_loop_report: harness/state/ExecutorLoopReport.json
+    task_queue: harness/state/TaskQueue.json
+    execution_manifest: harness/state/ExecutionManifest.json

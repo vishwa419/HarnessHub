@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HarnessHub Workspace</title>
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>HarnessHub Workspace</h1>
+        <div class="header-controls">
+          <button id="project-create" class="btn-primary" type="button">New Project</button>
+          <button id="generate-now" class="btn-primary" type="button">Generate Project Artifacts</button>
+          <button id="refresh" type="button">Refresh Dashboard Data</button>
+          <button id="auto-refresh" type="button">Auto Refresh (Off)</button>
+        </div>
+      </header>
+      <p id="last-updated">Last updated: never</p>
+      <div class="tabs">
+        <button id="tab-projects" class="tab-btn active" type="button">Projects</button>
+        <button id="tab-files" class="tab-btn" type="button">Intent Files</button>
+        <button id="tab-architecture" class="tab-btn" type="button">Architecture & Tasks</button>
+        <button id="tab-logs" class="tab-btn" type="button">Logs & Reports</button>
+      </div>
+
+      <div id="panel-projects" class="tab-panel active">
+        <section>
+          <h2>Project Explorer</h2>
+          <p>Browse DB-backed project snapshots and open files from the selected snapshot.</p>
+          <div class="control-row">
+            <button id="project-db-refresh" type="button">Load DB Projects</button>
+            <select id="project-db-select"></select>
+            <button id="project-db-load-latest" type="button">Load Selected Snapshot</button>
+          </div>
+          <pre id="project-db-status"></pre>
+          <p class="muted-note">All workspace data is project-scoped and DB-backed.</p>
+          <div class="control-row">
+            <input id="project-repo-path" type="text" value="" placeholder="repo path (optional)" />
+            <button id="project-repo-browse" type="button">List Files in Snapshot</button>
+            <button id="project-repo-open-file" type="button">Open Path in Editor</button>
+          </div>
+          <div id="project-repo-results"></div>
+        </section>
+      </div>
+
+      <div id="panel-files" class="tab-panel">
+        <section>
+          <h2>Intent Workspace</h2>
+          <p>Intent files are DB records tied to the selected project.</p>
+          <div class="workspace-grid">
+            <div class="workspace-pane">
+              <h3>Intent Files</h3>
+              <div id="intent-file-meta"></div>
+              <ul id="intent-file-list"></ul>
+            </div>
+            <div class="workspace-pane">
+              <h3>YAML Editor</h3>
+              <p class="muted-note">Load a harness YAML file, edit it, then save to run commit workflow validation.</p>
+              <div class="editor-toolbar">
+                <div id="intent-selected-path" class="editor-path">No file selected</div>
+              </div>
+              <div class="control-row">
+                <select id="intent-file-select"></select>
+                <button id="intent-load" type="button">Load YAML</button>
+                <button id="intent-save" class="btn-primary" type="button">Save (Run Commit Workflow)</button>
+              </div>
+              <div class="editor-shell">
+                <pre id="intent-editor-gutter" aria-hidden="true"></pre>
+                <textarea id="intent-editor" rows="18" spellcheck="false"></textarea>
+              </div>
+              <pre id="intent-workspace-error" class="error hidden"></pre>
+              <div id="intent-workspace-status"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div id="panel-architecture" class="tab-panel">
+        <section id="health"></section>
+        <section>
+          <h2>Build Coverage</h2>
+          <p>See what parts of HarnessHub are built, blocked, ready, or failing.</p>
+          <pre id="coverage-error" class="error hidden"></pre>
+          <div id="coverage-summary"></div>
+          <div id="coverage-table"></div>
+        </section>
+        <section>
+          <h2>Task Queue</h2>
+          <pre id="task-queue-error" class="error hidden"></pre>
+          <div id="task-queue-summary"></div>
+          <div id="task-queue-next"></div>
+        </section>
+        <section>
+          <h2>System Graph</h2>
+          <pre id="system-error" class="error hidden"></pre>
+          <div id="system-graph"></div>
+        </section>
+        <section>
+          <h2>Task DAG</h2>
+          <pre id="dag-error" class="error hidden"></pre>
+          <div id="task-dag"></div>
+        </section>
+      </div>
+
+      <div id="panel-logs" class="tab-panel">
+        <section>
+          <h2>Validation Pipeline</h2>
+          <pre id="validation-error" class="error hidden"></pre>
+          <div id="validation-summary"></div>
+          <div id="validation-components"></div>
+        </section>
+        <section>
+          <h2>Recent Task Runs</h2>
+          <pre id="task-runs-error" class="error hidden"></pre>
+          <div id="task-runs"></div>
+        </section>
+        <section>
+          <h2>Live Activity</h2>
+          <pre id="activity-error" class="error hidden"></pre>
+          <div id="activity-current"></div>
+          <div id="activity-feed"></div>
+        </section>
+        <section>
+          <h2>Flow Telemetry</h2>
+          <pre id="telemetry-error" class="error hidden"></pre>
+          <div id="telemetry"></div>
+        </section>
+        <section>
+          <h2>Commit Errors</h2>
+          <pre id="commit-errors-log"></pre>
+        </section>
+        <section>
+          <h2>Autonomy Suggestions</h2>
+          <div class="control-row">
+            <button id="run-tick" class="btn-primary" type="button">Run Autonomy Tick</button>
+          </div>
+          <pre id="autonomy-error" class="error hidden"></pre>
+          <div id="autonomy-summary"></div>
+          <div id="autonomy-actions"></div>
+        </section>
+        <section>
+          <h2>Execution Reports</h2>
+          <p class="muted-note">Execution metrics are project-scoped and read-only in product mode.</p>
+          <pre id="executor-error" class="error hidden"></pre>
+          <div id="executor-report"></div>
+          <div id="executor-loop-report"></div>
+        </section>
+      </div>
+      <div id="project-wizard-modal" class="modal hidden">
+        <div class="modal-card">
+          <div class="modal-header">
+            <h2>New Project</h2>
+            <button id="project-wizard-close-top" type="button" aria-label="Close new project">x</button>
+          </div>
+          <p id="project-wizard-status" class="muted-note wizard-status hidden"></p>
+          <div class="tabs wizard-tabs" role="tablist" aria-label="Project wizard tabs">
+            <button id="project-wizard-tab-1" class="tab-btn active" type="button" data-wizard-step="1" role="tab" aria-selected="true">Details</button>
+            <button id="project-wizard-tab-2" class="tab-btn" type="button" data-wizard-step="2" role="tab" aria-selected="false">AI Proposal</button>
+            <button id="project-wizard-tab-3" class="tab-btn" type="button" data-wizard-step="3" role="tab" aria-selected="false">Create</button>
+          </div>
+          <div id="project-wizard-step-1">
+            <p>Configure harness presets and generate an AI project plan.</p>
+            <p class="muted-note">`500` = target max lines per file, `80` = target max lines per function for AI proposal output.</p>
+            <input id="project-wizard-name" type="text" value="HarnessHub Project" placeholder="Project name" />
+            <input id="project-wizard-structure" type="text" value="modular-monorepo" placeholder="Project structure" />
+            <p class="muted-note">Choose a preset (or type your own tech stack):</p>
+            <div class="control-row wizard-presets">
+              <button type="button" class="preset-btn" data-tech-preset="python-fastapi + javascript-vite + postgresql">FastAPI + Vite + Postgres</button>
+              <button type="button" class="preset-btn" data-tech-preset="python-fastapi + react + postgresql">FastAPI + React + Postgres</button>
+              <button type="button" class="preset-btn" data-tech-preset="node-express + react + postgres">Express + React + Postgres</button>
+            </div>
+            <input id="project-wizard-tech-stack" type="text" value="python-fastapi + javascript-vite + postgresql" placeholder="Tech stack" />
+            <input id="project-wizard-modules" type="text" placeholder="Modules (comma separated)" />
+            <textarea id="project-wizard-description" rows="4" placeholder="What should this project do?"></textarea>
+            <textarea id="project-wizard-rules" rows="3" placeholder="Project rules / policies"></textarea>
+            <div class="wizard-limits-row">
+              <div class="wizard-limit-field">
+                <label for="project-wizard-line-limit">Max lines per file</label>
+                <input id="project-wizard-line-limit" type="number" value="500" placeholder="500" />
+              </div>
+              <div class="wizard-limit-field">
+                <label for="project-wizard-fn-limit">Max lines per function</label>
+                <input id="project-wizard-fn-limit" type="number" value="80" placeholder="80" />
+              </div>
+            </div>
+            <textarea id="project-wizard-lint-rules" rows="2" placeholder="Lint rules"></textarea>
+            <textarea id="project-wizard-module-split-rules" rows="2" placeholder="Module split rules"></textarea>
+            <div class="control-row">
+              <button id="project-wizard-cancel" type="button">Cancel</button>
+              <button id="project-wizard-generate" class="btn-primary" type="button">Generate AI Proposal</button>
+            </div>
+          </div>
+          <div id="project-wizard-step-2" class="hidden">
+            <h3>AI Proposal</h3>
+            <pre id="project-wizard-proposal-output"></pre>
+            <div class="control-row">
+              <button id="project-wizard-back-to-details" type="button">Back to Details</button>
+              <button id="project-wizard-next-to-create" class="btn-primary" type="button">Continue to Create</button>
+            </div>
+          </div>
+          <div id="project-wizard-step-3" class="hidden">
+            <h3>Create Project</h3>
+            <div id="project-wizard-file-progress" class="wizard-file-progress hidden"></div>
+            <div class="control-row">
+              <button id="project-wizard-back-to-proposal" type="button">Back to Proposal</button>
+              <button id="project-wizard-create" class="btn-primary" type="button">Create Project</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

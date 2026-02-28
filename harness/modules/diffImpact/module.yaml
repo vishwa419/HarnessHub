@@ -1,0 +1,28 @@
+version: "1.0"
+module:
+  id: "module.diffImpact"
+  name: "Diff Impact Analyzer"
+  owners: ["team-governance"]
+  boundaries:
+    owned_paths: ["services/diff-impact/**", "packages/diff-impact/**"]
+  dependencies:
+    depends_on: ["module.specCompiler", "module.intentContext"]
+  intent:
+    goals:
+      - "Map commit diffs to impacted modules and architecture nodes"
+    invariants:
+      - "Every changed file resolves to a module or explicit unknown bucket"
+      - "Cross-module impact is always flagged"
+    acceptance_defaults:
+      - "Webhook parsing tests pass"
+      - "Impact mapping contract tests pass"
+  context:
+    include_globs:
+      - "services/diff-impact/**"
+      - "packages/diff-impact/**"
+      - "harness/generated/SystemGraph.json"
+      - "harness/modules/**/module.yaml"
+  rules:
+    applied_rule_ids:
+      - "arch.allowed-module-edges"
+      - "quality.tests-required-on-task"

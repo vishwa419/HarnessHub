@@ -1,0 +1,31 @@
+version: "1.0"
+module:
+  id: "module.visualDashboard"
+  name: "Visual Dashboard UI"
+  owners: ["team-product"]
+  boundaries:
+    owned_paths: ["apps/visual-dashboard/**"]
+  dependencies:
+    depends_on: ["module.statePipeline", "module.specCompiler", "module.diffImpact"]
+  intent:
+    goals:
+      - "Provide a lightweight UI to visualize SystemGraph, TaskDAG, and SystemState"
+      - "Render architecture and task topology via Mermaid charts"
+    invariants:
+      - "UI is read-only and never mutates generated or state artifacts"
+      - "UI fetches deterministic artifacts from harness outputs"
+    acceptance_defaults:
+      - "UI renders Mermaid diagrams for graph and DAG artifacts"
+      - "Missing artifact files show clear non-crashing error states"
+  context:
+    include_globs:
+      - "apps/visual-dashboard/**"
+      - "harness/generated/**"
+      - "harness/state/**"
+    exclude_globs:
+      - "harness/generated/**"
+      - "harness/state/**"
+  rules:
+    applied_rule_ids:
+      - "quality.lint-required-on-task"
+      - "quality.tests-required-on-task"
